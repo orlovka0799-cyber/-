@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Админ панель</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#eef2f7;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:15px;
+}
+
+.images{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.images img{
+    width:100px;
+    height:100px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+button{
+    margin-top:10px;
+    padding:8px;
+    background:red;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Админ панель</h1>
+
+<div id="list"></div>
+
+<script>
+
+function getData(){
+return JSON.parse(localStorage.getItem("applications")) || [];
+}
+
+function saveData(data){
+localStorage.setItem("applications", JSON.stringify(data));
+}
+
+function render(){
+
+let data=getData();
+let box=document.getElementById("list");
+
+if(data.length===0){
+box.innerHTML="<h3>Заявок нет</h3>";
+return;
+}
+
+box.innerHTML="";
+
+data.forEach((a,i)=>{
+
+box.innerHTML+=`
+<div class="card">
+
+<h3>${a.name}</h3>
+<p>${a.phone}</p>
+<p>${a.faculty}</p>
+<p><b>${a.status}</b></p>
+
+<div class="images">
+<img src="${a.photo || 'https://via.placeholder.com/100'}">
+<img src="${a.front || 'https://via.placeholder.com/100'}">
+<img src="${a.back || 'https://via.placeholder.com/100'}">
+<img src="${a.cert || 'https://via.placeholder.com/100'}">
+</div>
+
+<select onchange="change(${i},this.value)">
+<option ${a.status=="На рассмотрении"?"selected":""}>На рассмотрении</option>
+<option ${a.status=="Принят"?"selected":""}>Принят</option>
+<option ${a.status=="Отклонён"?"selected":""}>Отклонён</option>
+</select>
+
+<button onclick="del(${i})">Удалить</button>
+
+</div>
+`;
+});
+}
+
+function change(i,val){
+let data=getData();
+data[i].status=val;
+saveData(data);
+render();
+}
+
+function del(i){
+let data=getData();
+data.splice(i,1);
+saveData(data);
+render();
+}
+
+render();
+
+</script>
+
+</body>
+</html>

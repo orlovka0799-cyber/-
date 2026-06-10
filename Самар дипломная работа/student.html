@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Подача заявки</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#eef2f7;
+    padding:20px;
+}
+
+.container{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    background:#6a1b9a;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Подача заявки</h2>
+
+<input id="name" placeholder="ФИО">
+<input id="phone" placeholder="Телефон">
+<input id="pin" placeholder="ПИН (14 цифр)">
+
+<label>Фотография абитуриента</label>
+<input type="file" id="photo">
+
+<label>Паспорт (лицевая)</label>
+<input type="file" id="front">
+
+<label>Паспорт (обратная)</label>
+<input type="file" id="back">
+
+<label>Аттестат</label>
+<input type="file" id="cert">
+
+<select id="faculty">
+<option>230111 – Программирование в компьютерных системах</option>
+
+        <option>190605 – Техническая эксплуатация подъемно-транспортных, строительных дорожных машин и оборудования</option>
+
+        <option>190702 – Организация и безопасность дорожного движения на автомобильном транспорте</option>
+
+        <option>190503 – Эксплуатация транспортного электрооборудования и автоматики</option>
+
+        <option>230110 – Техническое обслуживание и ремонт средств вычислительной техники и компьютерных сетей</option>
+
+        <option>230109 – Программное обеспечение вычислительной техники и компьютерных сетей</option>
+
+        <option>080404 – Операционная деятельность в логистике</option>
+
+        <option>080113 – Страховое дело</option>
+
+        <option>100203 – Информационная безопасность автоматизированных систем</option>
+
+        <option>190604 – Техническое обслуживание и ремонт автомобильного транспорта</option>
+
+        <option>190701 – Организация перевозок и управление на транспорте</option>
+
+        <option>270206 – Строительство и эксплуатация автомобильных дорог и аэродромов</option>
+</select>
+
+<button onclick="send()">Отправить заявку</button>
+
+</div>
+
+<script>
+
+function toBase64(file){
+return new Promise((res)=>{
+let reader=new FileReader();
+reader.onload=()=>res(reader.result);
+reader.readAsDataURL(file);
+});
+}
+
+async function send(){
+
+let name=document.getElementById('name').value.trim();
+let phone=document.getElementById('phone').value.trim();
+let pin=document.getElementById('pin').value.trim();
+
+if(!name || !phone || !pin){
+alert("Заполните все поля");
+return;
+}
+
+if(!/^\d{14}$/.test(pin)){
+alert("ПИН должен быть 14 цифр");
+return;
+}
+
+let photo=document.getElementById('photo').files[0];
+let front=document.getElementById('front').files[0];
+let back=document.getElementById('back').files[0];
+let cert=document.getElementById('cert').files[0];
+
+let applications = JSON.parse(localStorage.getItem("applications")) || [];
+
+applications.push({
+name,
+phone,
+pin,
+faculty:document.getElementById('faculty').value,
+status:"На рассмотрении",
+photo: photo ? await toBase64(photo) : "",
+front: front ? await toBase64(front) : "",
+back: back ? await toBase64(back) : "",
+cert: cert ? await toBase64(cert) : ""
+});
+
+localStorage.setItem("applications", JSON.stringify(applications));
+
+alert("Заявка отправлена!");
+
+}
+
+</script>
+
+</body>
+</html>

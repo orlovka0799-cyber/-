@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Онлайн поступление</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+    url('https://data.kaktus.media/image/big/2018-12-04_12-18-05_387682.jpg');
+    background-size:cover;+
+    background-position:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:500px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:30px;
+    padding:45px;
+    text-align:center;
+    color:white;
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+.logo{
+    width:140px;
+    height:140px;
+    margin:auto;
+    margin-bottom:40px;
+    border-radius:50%;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#1e88e5;
+    font-size:35px;
+    font-weight:700;
+}
+
+h1{
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+p{
+    color:#ddd;
+    margin-bottom:35px;
+    line-height:1.6;
+}
+
+.buttons{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+button{
+    padding:16px;
+    border:none;
+    border-radius:16px;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    color:white;
+}
+
+.student{
+    background:linear-gradient(135deg,#43a047,#66bb6a);
+}
+
+.admin{
+    background:linear-gradient(135deg,#1e88e5,#42a5f5);
+}
+
+.status{
+    background:linear-gradient(135deg,#fb8c00,#ffb300);
+}
+
+button:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+.footer{
+    margin-top:30px;
+    color:#ccc;
+    font-size:14px;
+}
+
+/* Техподдержка справа внизу */
+
+.support{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:280px;
+    padding:20px;
+    background:rgba(0,0,0,0.8);
+    border-radius:15px;
+    color:white;
+    box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+
+.support h2{
+    margin-bottom:15px;
+    font-size:20px;
+}
+
+.support p{
+    margin-bottom:10px;
+    color:#eee;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="logo">BADK</div>
+
+<h1>Онлайн поступление</h1>
+
+<p>
+Добро пожаловать в систему подачи заявок колледжа.
+Подайте документы онлайн быстро и удобно.
+</p>
+
+<div class="buttons">
+
+<button class="student"
+onclick="window.location.href='student.html'">
+Подать заявку
+</button>
+
+<button class="admin"
+onclick="window.location.href='Login.html'">
+Вход администратора
+</button>
+
+<button class="status"
+onclick="window.location.href='status.html'">
+Проверить статус
+</button>
+
+</div>
+
+<div class="footer">
+© 2026 Колледж Кыргызстана
+</div>
+
+</div>
+
+<div class="support">
+    <h2>Техническая поддержка</h2>
+
+    <p>📧 badk.kg@gmail.com</p>
+
+    <p>📞 21-03-48 |54-33-30 </p>
+
+    <p>
+    🕘 Понедельник – Пятница<br>
+    10:00 – 17:00
+    </p>
+</div>
+
+</body>
+</html>
